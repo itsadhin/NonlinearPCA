@@ -8,6 +8,8 @@ import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
 
 def _mlp(x):
     layers = []
@@ -51,7 +53,7 @@ class Autoencoder(nn.Module):
         decoded = self.decoder(z)
         return z, decoded
 
-class NLPCA():
+class NLPCA:
     def __init__(self,n_components,hl_dim=None,device=None):
         self.n_components = int(n_components)
         if n_components < 1:
@@ -78,4 +80,6 @@ class NLPCA():
 
         def inverse_transform():
 
-        
+
+
+        ### Make plots for loss
