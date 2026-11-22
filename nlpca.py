@@ -31,7 +31,7 @@ This makes sure a non linear activation is done on all layers except the last on
 
 class Autoencoder(nn.Module):
     def __init__(self,input_dim,output_dim,hl_dim):  #hl_dim - hiddenlayer dimension
-        super().__intit__()
+        super().__intit__
         
         encoder_size = [input_dim] 
         decoder_size = [output_dim]
@@ -44,7 +44,7 @@ class Autoencoder(nn.Module):
         decoder_size.append(output_dim)
 
         self.encoder = _mlp(encoder_size)
-        self,decoder = _mlp(decoder_size)
+        self.decoder = _mlp(decoder_size)
 
     def forward(self,x):
         z = self.encoder(x)  # gives learned latent representation
@@ -52,8 +52,30 @@ class Autoencoder(nn.Module):
         return z, decoded
 
 class NLPCA():
-    def __intit__(self,n_components):
+    def __init__(self,n_components,hl_dim=None,device=None):
         self.n_components = int(n_components)
         if n_components < 1:
             raise ValueError("Please enter a value greater than 1 for number of components")
+        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.hl_dim = hl_dim
+        
+        def 2d_check(X):
+            X = np.asarray(X,dtype=np.float32)
+            if X.dim != 2:
+                raise ValueError("Input must be 2D, reshape or flatten before passing")
+            return X
+        
+        def tensor(self,array)
+            return torch.tensor(array, dtype=torch.float32, device=self.device)
 
+        def fit():
+
+
+
+        def transform():
+
+
+
+        def inverse_transform():
+
+        
