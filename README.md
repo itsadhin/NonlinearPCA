@@ -27,7 +27,7 @@ pip install -r packages.txt
 
 ## How to use this
 
-```bash
+```python
 from nlpca import NLPCA
 
 nlpca = NLPCA(n_components=2, hidden_dims=(64, 32), max_iter=200,batch_size=256, random_state=0, verbose=True)
